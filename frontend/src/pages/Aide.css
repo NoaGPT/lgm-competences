@@ -1,0 +1,101 @@
+/* Page Aide / FAQ */
+.aide {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.aide__contenu {
+  padding: 2.5rem;
+  max-width: 760px;
+}
+
+/* En-tête */
+.aide__entete {
+  margin-bottom: 2.5rem;
+}
+
+.aide__titre {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.aide__sous-titre {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Section */
+.aide__section {
+  margin-bottom: 2rem;
+}
+
+.aide__section-titre {
+  font-size: 1rem;
+  font-weight: 700;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--couleur-bord);
+  margin-bottom: 0.75rem;
+  color: var(--couleur-principale);
+}
+
+/* Liste des questions */
+.aide__questions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Item accordéon */
+.aide__item {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.aide__item--ouvert {
+  border-color: var(--couleur-principale);
+}
+
+/* Bouton question */
+.aide__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: transparent;
+  border: none;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.aide__question:hover {
+  background: var(--couleur-fond-input);
+}
+
+.aide__chevron {
+  font-size: 0.7rem;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+}
+
+/* Réponse */
+.aide__reponse {
+  padding: 0 1.2rem 1rem 1.2rem;
+  font-size: 0.92rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.7;
+  border-top: 1px solid var(--couleur-bord);
+  margin: 0;
+}

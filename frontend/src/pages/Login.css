@@ -1,0 +1,192 @@
+/* Page de connexion */
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--couleur-fond);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grille de points en arrière-plan */
+.login__grille {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Halo doré centré */
+.login::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(202, 138, 4, 0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Carte centrale */
+.login__contenu {
+  position: relative;
+  z-index: 1;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: 20px;
+  padding: 3rem 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Logo */
+.login__logo-cadre {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.login__logo-texte {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0d0d0d;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.login__logo-slash {
+  font-weight: 300;
+}
+
+/* Titre */
+.login__titre {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+/* Sous-titre */
+.login__sous-titre {
+  font-size: 0.8rem;
+  color: var(--couleur-texte-discret);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-bottom: 2.2rem;
+}
+
+/* Formulaire */
+.login__formulaire {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Champ */
+.login__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.login__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+  letter-spacing: 0.01em;
+}
+
+/* Input */
+.login__input {
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.login__input:focus {
+  border-color: var(--couleur-principale);
+  box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.15);
+}
+
+.login__input::placeholder {
+  color: var(--couleur-texte-discret);
+}
+
+.login__input--erreur {
+  border-color: var(--couleur-erreur);
+}
+
+.login__input--erreur:focus {
+  box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.12);
+}
+
+/* Message d'erreur */
+.login__erreur {
+  font-size: 0.82rem;
+  color: var(--couleur-erreur);
+}
+
+/* Bouton Se connecter */
+.login__bouton {
+  margin-top: 0.8rem;
+  padding: 0.95rem;
+  background: #f0b818;
+  color: #0d0d0d;
+  font-weight: 700;
+  font-size: 0.97rem;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(202, 138, 4, 0.28);
+}
+
+.login__bouton:hover {
+  background: #ca8a04;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(202, 138, 4, 0.4);
+}
+
+.login__bouton:active {
+  transform: translateY(0);
+}
+
+.login__bouton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.login__bienvenue {
+  margin-top: 1.8rem;
+  font-size: 0.82rem;
+  color: var(--couleur-texte-secondaire);
+  text-align: center;
+}

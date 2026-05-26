@@ -1,0 +1,245 @@
+/* Tableau de bord */
+.dashboard {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.dashboard__contenu {
+  padding: 2.5rem;
+  max-width: 900px;
+}
+
+/* En-tête */
+.dashboard__entete {
+  margin-bottom: 2.5rem;
+}
+
+.dashboard__titre {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.dashboard__sous-titre {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Grille des 3 cartes */
+.dashboard__cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* Carte */
+.dashboard__carte {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord-grand);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.dashboard__carte:hover {
+  border-color: var(--couleur-principale);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Icône */
+.dashboard__carte-icone {
+  font-size: 1.4rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard__carte-icone--bleu  { background: #dbeafe; }
+.dashboard__carte-icone--or    { background: #fef3c7; }
+.dashboard__carte-icone--vert  { background: #dcfce7; }
+
+/* Chiffre */
+.dashboard__carte-chiffre {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--couleur-texte);
+}
+
+/* Label */
+.dashboard__carte-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Top 3 compétences */
+.dashboard__top3 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.dashboard__top3-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+}
+
+.dashboard__top3-rang {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--couleur-principale);
+  width: 2rem;
+  flex-shrink: 0;
+}
+
+.dashboard__top3-nom {
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.dashboard__top3-cat {
+  font-size: 0.78rem;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+}
+
+.dashboard__top3-compte {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+}
+
+/* Titre de section */
+.dashboard__section-titre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--couleur-bord);
+}
+
+/* Répartition par département */
+.dashboard__departements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard__dept-ligne {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dashboard__dept-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  width: 100px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.dashboard__dept-badge--rh        { background: #f3e8ff; color: #7c3aed; }
+.dashboard__dept-badge--technique  { background: #dbeafe; color: #1d4ed8; }
+.dashboard__dept-badge--marketing  { background: #dcfce7; color: #166534; }
+.dashboard__dept-badge--finance    { background: #fef3c7; color: #92400e; }
+.dashboard__dept-badge--direction  { background: #fee2e2; color: #b91c1c; }
+
+.dashboard__dept-barre-fond {
+  flex: 1;
+  height: 8px;
+  background: var(--couleur-fond-input);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dashboard__dept-barre-rempli {
+  height: 100%;
+  background: #f0b818;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.dashboard__dept-compte {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Dernières attributions */
+.dashboard__vide {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+  font-style: italic;
+}
+
+.dashboard__attributions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dashboard__attribution-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dashboard__attribution-item:hover {
+  border-color: var(--couleur-principale);
+  background: var(--couleur-fond-input);
+}
+
+.dashboard__attribution-employe {
+  font-weight: 600;
+  font-size: 0.92rem;
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.dashboard__attribution-competence {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.dashboard__attribution-date {
+  font-size: 0.82rem;
+  color: var(--couleur-texte-secondaire);
+  flex-shrink: 0;
+}

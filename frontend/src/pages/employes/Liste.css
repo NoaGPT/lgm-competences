@@ -1,0 +1,333 @@
+/* Page liste des employés */
+.liste-employes {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.liste-employes__contenu {
+  padding: 2.5rem;
+}
+
+/* En-tête */
+.liste-employes__entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.liste-employes__titre {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.liste-employes__sous-titre {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+  margin-top: 0.2rem;
+}
+
+/* Groupe de boutons en-tête */
+.liste-employes__entete-boutons {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Bouton Exporter CSV */
+.liste-employes__btn-exporter {
+  background: transparent;
+  color: var(--couleur-btn-modifier);
+  border: 1px solid var(--couleur-btn-modifier);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.liste-employes__btn-exporter:hover {
+  background: rgba(91, 156, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Bouton Ajouter */
+.liste-employes__btn-ajouter {
+  background: var(--couleur-succes);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.3rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.liste-employes__btn-ajouter:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+/* Overlay (fond sombre derrière la modale) */
+.liste-employes__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+/* Fenêtre modale */
+.liste-employes__modale {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord-grand);
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--ombre);
+}
+
+.liste-employes__modale-titre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.liste-employes__modale-texte {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.liste-employes__modale-texte strong {
+  color: var(--couleur-texte);
+}
+
+.liste-employes__modale-boutons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.liste-employes__btn-annuler {
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.liste-employes__btn-annuler:hover {
+  background: #cbd5e1;
+}
+
+.liste-employes__btn-supprimer-confirmer {
+  background: var(--couleur-erreur);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.liste-employes__btn-supprimer-confirmer:hover {
+  background: #b91c1c;
+}
+
+/* Message de succès */
+.liste-employes__succes {
+  background: #f0fdf4;
+  border: 1px solid var(--couleur-succes);
+  color: var(--couleur-succes);
+  border-radius: var(--rayon-bord);
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Filtres */
+.liste-employes__filtres {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Barre de recherche */
+.liste-employes__recherche {
+  width: 100%;
+  max-width: 400px;
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  padding: 0.7rem 1rem;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.liste-employes__filtre-dept {
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  padding: 0.7rem 1rem;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.liste-employes__filtre-dept:focus {
+  border-color: var(--couleur-principale);
+}
+
+.liste-employes__btn-reinitialiser {
+  background: transparent;
+  color: var(--couleur-principale);
+  border: 1px solid var(--couleur-principale);
+  border-radius: var(--rayon-bord);
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.liste-employes__btn-reinitialiser:hover {
+  background: rgba(232, 201, 109, 0.07);
+}
+
+.liste-employes__recherche:focus {
+  border-color: var(--couleur-principale);
+}
+
+.liste-employes__recherche::placeholder {
+  color: var(--couleur-texte-discret);
+}
+
+/* Ligne "aucun résultat" */
+.liste-employes__vide {
+  text-align: center;
+  padding: 2rem !important;
+  color: var(--couleur-texte-secondaire);
+  font-style: italic;
+}
+
+/* Tableau */
+.liste-employes__tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.liste-employes__tableau thead tr {
+  border-bottom: 2px solid var(--couleur-bord);
+}
+
+.liste-employes__tableau th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-texte-secondaire);
+}
+
+.liste-employes__tableau tbody tr {
+  border-bottom: 1px solid var(--couleur-bord);
+  transition: background 0.15s ease;
+}
+
+.liste-employes__tableau tbody tr:hover {
+  background: var(--couleur-fond-carte);
+}
+
+.liste-employes__tableau td {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+.liste-employes__nom   { font-weight: 600; }
+.liste-employes__email { color: var(--couleur-texte-secondaire); font-size: 0.9rem; }
+
+/* Badges département */
+.liste-employes__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.liste-employes__badge--rh        { background: #f3e8ff; color: #7c3aed; }
+.liste-employes__badge--technique  { background: #dbeafe; color: #1d4ed8; }
+.liste-employes__badge--marketing  { background: #dcfce7; color: #166534; }
+.liste-employes__badge--finance    { background: #fef3c7; color: #92400e; }
+.liste-employes__badge--direction  { background: #fee2e2; color: #b91c1c; }
+
+/* Boutons d'action par ligne */
+.liste-employes__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.liste-employes__btn-voir {
+  background: var(--couleur-btn-modifier);
+  color: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(91, 156, 246, 0.25);
+}
+
+.liste-employes__btn-voir:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(91, 156, 246, 0.4);
+}
+
+.liste-employes__btn-supprimer {
+  background: var(--couleur-erreur);
+  color: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(224, 82, 82, 0.25);
+}
+
+.liste-employes__btn-supprimer:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(224, 82, 82, 0.4);
+}

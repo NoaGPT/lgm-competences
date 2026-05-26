@@ -1,0 +1,322 @@
+/* Page Administration */
+.admin {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.admin__contenu {
+  padding: 2.5rem;
+  max-width: 800px;
+}
+
+/* En-tête */
+.admin__entete {
+  margin-bottom: 2.5rem;
+}
+
+.admin__titre {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.admin__sous-titre {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Titre de section */
+.admin__section-titre {
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--couleur-bord);
+  margin-bottom: 0.5rem;
+}
+
+.admin__section-desc {
+  font-size: 0.88rem;
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: 1.25rem;
+}
+
+/* Liste des catégories */
+.admin__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Carte d'une catégorie */
+.admin__categorie-carte {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  transition: border-color 0.15s ease;
+}
+
+.admin__categorie-carte:hover {
+  border-color: var(--couleur-principale);
+}
+
+/* Badge coloré */
+.admin__categorie-badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  width: 120px;
+  text-align: center;
+  flex-shrink: 0;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.admin__categorie-badge--bureautique   { background: #f3e8ff; color: #7c3aed; }
+.admin__categorie-badge--technique     { background: #dbeafe; color: #1d4ed8; }
+.admin__categorie-badge--communication { background: #ccfbf1; color: #0f766e; }
+.admin__categorie-badge--management    { background: #dcfce7; color: #166534; }
+.admin__categorie-badge--langue        { background: #fef3c7; color: #92400e; }
+
+/* Description */
+.admin__categorie-info {
+  flex: 1;
+}
+
+.admin__categorie-desc {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Compteur */
+.admin__categorie-compte {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Formulaire ajout catégorie */
+.admin__form-nouvelle {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.admin__input-nouvelle {
+  flex: 1;
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  padding: 0.7rem 1rem;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin__input-nouvelle:focus {
+  border-color: var(--couleur-principale);
+}
+
+.admin__input-nouvelle--erreur {
+  border-color: var(--couleur-erreur);
+}
+
+.admin__input-nouvelle::placeholder {
+  color: var(--couleur-texte-discret);
+}
+
+.admin__btn-nouvelle {
+  background: var(--couleur-succes);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.7rem 1.3rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.admin__btn-nouvelle:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+.admin__erreur {
+  font-size: 0.85rem;
+  color: var(--couleur-erreur);
+  margin-top: 0.4rem;
+}
+
+/* Boutons d'action sur chaque catégorie */
+.admin__categorie-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.admin__categorie-btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.admin__categorie-btn--renommer {
+  background: var(--couleur-btn-modifier);
+  color: #fff;
+}
+
+.admin__categorie-btn--renommer:hover {
+  background: #4a87e0;
+  transform: translateY(-1px);
+}
+
+.admin__categorie-btn--supprimer {
+  background: var(--couleur-erreur);
+  color: #fff;
+}
+
+.admin__categorie-btn--supprimer:hover:not(:disabled) {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.admin__categorie-btn--supprimer:disabled {
+  background: var(--couleur-fond-input);
+  color: var(--couleur-texte-secondaire);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin__categorie-btn--valider {
+  background: var(--couleur-succes);
+  color: #fff;
+}
+
+.admin__categorie-btn--valider:hover {
+  background: #15803d;
+}
+
+.admin__categorie-btn--annuler {
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+}
+
+.admin__categorie-btn--annuler:hover {
+  background: #cbd5e1;
+}
+
+/* Mode édition inline */
+.admin__categorie-edit {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.admin__input-edit {
+  flex: 1;
+  min-width: 160px;
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-principale);
+  border-radius: var(--rayon-bord);
+  padding: 0.5rem 0.9rem;
+  color: var(--couleur-texte);
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.admin__erreur-inline {
+  font-size: 0.82rem;
+  color: var(--couleur-erreur);
+  flex-basis: 100%;
+}
+
+/* Modale de confirmation */
+.admin__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.admin__modale {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord-grand);
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--ombre);
+}
+
+.admin__modale-titre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.admin__modale-texte {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.admin__modale-texte strong { color: var(--couleur-texte); }
+
+.admin__modale-boutons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.admin__modale-btn-annuler {
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.admin__modale-btn-annuler:hover { background: #cbd5e1; }
+
+.admin__modale-btn-supprimer {
+  background: var(--couleur-erreur);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.admin__modale-btn-supprimer:hover { background: #b91c1c; }

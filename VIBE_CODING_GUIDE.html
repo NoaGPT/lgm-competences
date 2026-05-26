@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide Vibe Coding — IDEAL</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* IDEAL brand colors */
+      --ideal-dark:   #2d3b4e;
+      --ideal-darker: #1e2b3a;
+      --ideal-gold:   #c9a84c;
+      --ideal-gold-light: #e2c97a;
+      --ideal-gold-pale:  #fdf6e3;
+
+      --blue-900: #1e3a5f;
+      --blue-800: #1e40af;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --blue-50:  #eff6ff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50:  #f8fafc;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --green-50:  #f0fdf4;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50:  #fffbeb;
+      --red-600:   #dc2626;
+      --red-100:   #fee2e2;
+      --red-50:    #fef2f2;
+      --radius: 8px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+      --shadow:    0 4px 12px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.07);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,.12);
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+      --sidebar-w: 260px;
+      --header-h: 64px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--header-h);
+      background: linear-gradient(135deg, var(--ideal-darker) 0%, var(--ideal-dark) 100%);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,.35);
+      border-bottom: 1px solid rgba(201,168,76,.18);
+    }
+    .site-header .logo {
+      display: flex; align-items: center; gap: .9rem;
+      color: white; font-size: 1rem; font-weight: 600; letter-spacing: .1px;
+    }
+    .site-header .logo img {
+      height: 38px; width: 38px; object-fit: contain;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.4));
+    }
+    .site-header .logo .logo-text {
+      display: flex; flex-direction: column; gap: .05rem;
+    }
+    .site-header .logo .logo-team {
+      font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--ideal-gold);
+    }
+    .site-header .logo .logo-title {
+      font-size: .95rem; font-weight: 600; color: rgba(255,255,255,.9);
+    }
+    .site-header .version {
+      color: rgba(201,168,76,.6); font-size: .8rem; letter-spacing: .3px;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: flex;
+      max-width: 1280px;
+      margin: 0 auto;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 1.5rem 0 2rem;
+      background: white;
+      border-right: 1px solid var(--slate-200);
+    }
+    .sidebar-title {
+      padding: 0 1.25rem .75rem;
+      font-size: .7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--slate-400);
+    }
+    .nav-item {
+      display: block; padding: .42rem 1.25rem .42rem 1.5rem;
+      color: var(--slate-600); font-size: .875rem;
+      text-decoration: none; border-left: 3px solid transparent;
+      transition: all .15s;
+    }
+    .nav-item:hover { color: var(--blue-600); background: var(--blue-50); border-left-color: var(--blue-300, #93c5fd); }
+    .nav-item.active { color: var(--blue-600); font-weight: 600; border-left-color: var(--blue-600); background: var(--blue-50); }
+    .nav-item .num {
+      display: inline-block; width: 1.4rem; height: 1.4rem; line-height: 1.4rem;
+      background: var(--slate-100); border-radius: 4px;
+      font-size: .72rem; font-weight: 700; text-align: center;
+      margin-right: .45rem; color: var(--slate-500);
+    }
+    .nav-item.active .num { background: var(--blue-100); color: var(--blue-700); }
+    .nav-divider { height: 1px; background: var(--slate-100); margin: .75rem 1.25rem; }
+
+    /* ── Main Content ── */
+    .main {
+      flex: 1;
+      padding: 2.5rem 3rem 4rem;
+      min-width: 0;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--ideal-darker) 0%, var(--ideal-dark) 60%, #1a4a6a 100%);
+      border-radius: 16px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      color: white;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,168,76,.15); backdrop-filter: blur(4px);
+      border: 1px solid rgba(201,168,76,.4); border-radius: 20px;
+      padding: .3rem .9rem; font-size: .78rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem;
+      color: var(--ideal-gold-light);
+    }
+    .hero-badge img {
+      height: 16px; width: 16px; object-fit: contain;
+      filter: brightness(1.4) saturate(.8);
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -.5px; margin-bottom: .75rem; }
+    .hero p { font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 600px; line-height: 1.6; }
+    .hero-meta {
+      display: flex; gap: 1.5rem; margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .82rem; color: rgba(255,255,255,.65);
+    }
+    .hero-meta-item strong { color: rgba(255,255,255,.9); }
+
+    /* ── Section ── */
+    section { margin-bottom: 3.5rem; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+
+    .section-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem; padding-bottom: 1rem;
+      border-bottom: 2px solid var(--slate-200);
+    }
+    .section-num {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.2rem; height: 2.2rem; flex-shrink: 0;
+      background: var(--blue-800); color: white;
+      border-radius: 10px; font-size: .9rem; font-weight: 800;
+    }
+    .section-num.special { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    h2 { font-size: 1.45rem; font-weight: 700; color: var(--slate-900); }
+    h3 { font-size: 1.1rem; font-weight: 700; color: var(--slate-800); margin: 1.75rem 0 .75rem; }
+    h4 { font-size: .95rem; font-weight: 700; color: var(--slate-700); margin: 1.25rem 0 .5rem; }
+    p { margin-bottom: 1rem; color: var(--slate-700); }
+
+    /* ── Cards ── */
+    .card {
+      background: white; border: 1px solid var(--slate-200);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow-sm); margin-bottom: 1rem;
+    }
+
+    /* ── Callouts ── */
+    .callout {
+      border-left: 4px solid; border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.25rem; margin: 1.25rem 0;
+    }
+    .callout-title {
+      font-weight: 700; font-size: .85rem; text-transform: uppercase;
+      letter-spacing: .5px; margin-bottom: .4rem;
+    }
+    .callout p { margin: 0; font-size: .93rem; }
+    .callout.tip    { background: var(--blue-50);  border-color: var(--blue-500);  }
+    .callout.tip    .callout-title { color: var(--blue-700); }
+    .callout.warn   { background: var(--amber-50); border-color: var(--amber-600); }
+    .callout.warn   .callout-title { color: var(--amber-600); }
+    .callout.danger { background: var(--red-50);   border-color: var(--red-600);   }
+    .callout.danger .callout-title { color: var(--red-600); }
+    .callout.success{ background: var(--green-50); border-color: var(--green-600); }
+    .callout.success .callout-title { color: var(--green-600); }
+
+    /* ── Code ── */
+    pre {
+      background: var(--slate-900); color: #e2e8f0;
+      border-radius: var(--radius); padding: 1.25rem 1.5rem;
+      overflow-x: auto; margin: 1rem 0;
+      font-family: var(--font-mono); font-size: .85rem; line-height: 1.6;
+      box-shadow: var(--shadow);
+    }
+    pre .comment { color: #64748b; }
+    pre .cmd     { color: #7dd3fc; }
+    pre .str     { color: #86efac; }
+    pre .kw      { color: #c4b5fd; }
+    pre .val     { color: #fca5a5; }
+
+    code {
+      font-family: var(--font-mono); font-size: .85em;
+      background: var(--slate-100); color: var(--blue-800);
+      padding: .15em .4em; border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    /* ── Tables ── */
+    .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th {
+      background: var(--slate-800); color: white;
+      padding: .75rem 1rem; text-align: left;
+      font-size: .82rem; font-weight: 600; letter-spacing: .3px;
+    }
+    th:first-child { border-radius: var(--radius) 0 0 0; }
+    th:last-child  { border-radius: 0 var(--radius) 0 0; }
+    td { padding: .7rem 1rem; border-bottom: 1px solid var(--slate-100); font-size: .9rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--slate-50); }
+
+    /* ── Comparison table ── */
+    .cmp-good { color: var(--green-600); font-weight: 600; }
+    .cmp-bad  { color: var(--red-600); }
+
+    /* ── Steps ── */
+    .steps { counter-reset: step; }
+    .step {
+      display: flex; gap: 1rem; margin-bottom: 1.25rem;
+      padding: 1.25rem; background: white;
+      border: 1px solid var(--slate-200); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      flex-shrink: 0; width: 2rem; height: 2rem;
+      background: var(--blue-800); color: white;
+      border-radius: 50%; font-weight: 800; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-content h4 { margin-top: 0; }
+    .step-content p { margin-bottom: 0; }
+
+    /* ── Discovery phase ── */
+    .phase-flow {
+      display: flex; flex-direction: column; gap: 0;
+      position: relative; margin: 1.5rem 0;
+    }
+    .phase-flow::before {
+      content: ''; position: absolute; left: 1.1rem; top: 2.5rem;
+      bottom: 2.5rem; width: 2px; background: var(--slate-200);
+    }
+    .phase-step {
+      display: flex; gap: 1rem; position: relative;
+      padding: 1rem 1.25rem 1rem 0; margin-left: 0;
+    }
+    .phase-icon {
+      flex-shrink: 0; width: 2.25rem; height: 2.25rem;
+      border-radius: 50%; border: 2px solid var(--slate-200);
+      background: white; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; position: relative; z-index: 1;
+    }
+    .phase-step.active .phase-icon { background: var(--blue-800); border-color: var(--blue-800); }
+    .phase-step.go .phase-icon { background: var(--green-600); border-color: var(--green-600); }
+    .phase-body { flex: 1; padding-top: .2rem; }
+    .phase-body strong { display: block; font-weight: 700; color: var(--slate-900); margin-bottom: .25rem; }
+    .phase-body p { margin: 0; font-size: .9rem; color: var(--slate-600); }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-block; padding: .2rem .6rem; border-radius: 12px;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
+    }
+    .badge-blue  { background: var(--blue-100);  color: var(--blue-800);  }
+    .badge-green { background: var(--green-100); color: var(--green-600); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-600); }
+    .badge-red   { background: var(--red-100);   color: var(--red-600);   }
+
+    /* ── Quick ref card ── */
+    .ref-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1rem; margin-top: 1rem;
+    }
+    @media (max-width: 700px) {
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+    .ref-card {
+      background: var(--slate-800); color: var(--slate-200);
+      border-radius: var(--radius); padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .ref-card h4 {
+      color: #93c5fd; margin-top: 0; margin-bottom: .75rem;
+      font-size: .82rem; text-transform: uppercase; letter-spacing: .8px;
+    }
+    .ref-card .ref-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.07);
+      font-size: .84rem; gap: .5rem;
+    }
+    .ref-card .ref-item:last-child { border-bottom: none; }
+    .ref-card .ref-key { color: #7dd3fc; font-family: var(--font-mono); white-space: nowrap; }
+    .ref-card .ref-desc { color: var(--slate-400); text-align: right; font-size: .82rem; }
+
+    /* ── Error blocks ── */
+    .error-block {
+      border: 1px solid var(--red-100); border-radius: var(--radius);
+      margin-bottom: 1.25rem; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .error-header {
+      background: var(--red-50); padding: .75rem 1.25rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .error-header .error-icon { font-size: 1rem; }
+    .error-header strong { color: var(--red-600); font-size: .92rem; }
+    .error-body { background: white; padding: 1rem 1.25rem; }
+    .error-body p { margin-bottom: .4rem; font-size: .92rem; }
+    .error-body p:last-child { margin-bottom: 0; }
+    .error-fix { color: var(--green-600); font-weight: 600; }
+
+    /* ── File tree ── */
+    .filetree {
+      background: var(--slate-900); color: var(--slate-200);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem;
+      font-family: var(--font-mono); font-size: .85rem; line-height: 1.8;
+      box-shadow: var(--shadow);
+    }
+    .filetree .dir  { color: #93c5fd; font-weight: 600; }
+    .filetree .file { color: #86efac; }
+    .filetree .note { color: #64748b; }
+
+    /* ── List ── */
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: .3rem; color: var(--slate-700); }
+    li strong { color: var(--slate-900); }
+
+    /* ── Token tips ── */
+    .token-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: .75rem; margin-top: 1rem;
+    }
+    .token-tip {
+      display: flex; gap: .75rem; padding: 1rem;
+      background: white; border: 1px solid var(--slate-200);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    }
+    .token-tip .icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .1rem; }
+    .token-tip h4 { margin: 0 0 .25rem; font-size: .9rem; color: var(--slate-900); }
+    .token-tip p  { margin: 0; font-size: .83rem; color: var(--slate-500); }
+
+    /* ── Footer ── */
+    footer {
+      background: linear-gradient(135deg, var(--ideal-darker) 0%, var(--ideal-dark) 100%);
+      color: rgba(255,255,255,.45);
+      text-align: center; padding: 2.5rem 2rem;
+      font-size: .83rem; margin-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,.2);
+    }
+    footer .footer-logo {
+      display: flex; align-items: center; justify-content: center;
+      gap: .6rem; margin-bottom: 1rem;
+    }
+    footer .footer-logo img {
+      height: 32px; width: 32px; object-fit: contain; opacity: .85;
+    }
+    footer .footer-logo span {
+      font-size: .85rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--ideal-gold);
+    }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { padding: 1.5rem; }
+      .hero { padding: 1.75rem; }
+      .hero h1 { font-size: 1.6rem; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      .sidebar, .site-header { display: none; }
+      .main { padding: 0; }
+      .hero { background: none; color: black; box-shadow: none; border: 2px solid #ccc; }
+      pre { border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <div class="logo">
+    <img src="./ideal-logo.png" alt="IDEAL">
+    <div class="logo-text">
+      <span class="logo-team">IDEAL</span>
+      <span class="logo-title">Guide Vibe Coding — Claude Code</span>
+    </div>
+  </div>
+  <div class="version">Version 1.1 — Avril 2026</div>
+</header>
+
+<div class="layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <nav class="sidebar">
+    <div class="sidebar-title">Sommaire</div>
+    <a class="nav-item" href="#intro"><span class="num">—</span>Introduction</a>
+    <div class="nav-divider"></div>
+    <a class="nav-item" href="#s1"><span class="num">1</span>Qu'est-ce que le Vibe Coding ?</a>
+    <a class="nav-item" href="#s2"><span class="num">2</span>Prérequis — Installer l'environnement</a>
+    <a class="nav-item" href="#s3"><span class="num">3</span>Importer le StarterKit</a>
+    <a class="nav-item" href="#s4"><span class="num">4</span>Initialiser un nouveau projet</a>
+    <a class="nav-item" href="#s5"><span class="num">5</span>Phase de découverte</a>
+    <a class="nav-item" href="#s6"><span class="num">6</span>Démarrer une session</a>
+    <a class="nav-item" href="#s7"><span class="num">7</span>Bonnes pratiques</a>
+    <a class="nav-item" href="#s8"><span class="num">8</span>Clore une session</a>
+    <a class="nav-item" href="#s9"><span class="num">9</span>Gérer les tokens</a>
+    <a class="nav-item" href="#s10"><span class="num">10</span>Commandes utiles</a>
+    <a class="nav-item" href="#s11"><span class="num">11</span>Erreurs fréquentes</a>
+    <div class="nav-divider"></div>
+    <a class="nav-item" href="#refcard"><span class="num">★</span>Référence rapide</a>
+  </nav>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <!-- Hero -->
+    <div class="hero" id="intro">
+      <div class="hero-badge">
+        <img src="./ideal-logo.png" alt="">
+        IDEAL — Guide officiel
+      </div>
+      <h1>Vibe Coding avec Claude Code</h1>
+      <p>Guide de bonnes pratiques pour développer efficacement avec l'IA — de la découverte fonctionnelle jusqu'au déploiement. À destination de tous les membres de l'équipe IDEAL, y compris ceux qui utilisent rarement l'IA générative.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">📅 <strong>Avril 2026</strong></div>
+        <div class="hero-meta-item">👤 Équipe <strong>IDEAL</strong></div>
+        <div class="hero-meta-item">🔑 Abonnement <strong>Claude Pro</strong></div>
+        <div class="hero-meta-item">📦 StarterKit inclus</div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 1 ══ -->
+    <section id="s1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Qu'est-ce que le Vibe Coding ?</h2>
+      </div>
+
+      <p>Le <strong>Vibe Coding</strong> est une méthode de développement assisté par IA où tu décris ce que tu veux construire en langage naturel, et Claude écrit, modifie et débogue le code à ta place. Tu restes le pilote : tu décides quoi construire, tu valides ce qui est livré.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Développement classique</th><th>Vibe Coding avec Claude Code</th></tr></thead>
+          <tbody>
+            <tr><td>Tu écris le code ligne par ligne</td><td class="cmp-good">Tu décris ce que tu veux, Claude code</td></tr>
+            <tr><td>Tu cherches la solution dans la doc</td><td class="cmp-good">Claude connaît les docs et les patterns</td></tr>
+            <tr><td>Tu débogues en lisant la stack trace</td><td class="cmp-good">Tu colles l'erreur à Claude, il corrige</td></tr>
+            <tr><td>Une feature peut prendre une journée</td><td class="cmp-good">Une feature peut prendre une heure</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Ce que tu gardes comme responsabilité</div>
+        <p>Décider quoi construire et dans quel ordre · Valider que le livré correspond à l'attendu · Tester le comportement réel · Comprendre l'architecture globale · Valider les choix de sécurité</p>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠ Ce n'est pas de la magie</div>
+        <p>Claude fait des erreurs, peut halluciner des noms de fonctions, ou produire du code qui compile mais ne fait pas exactement ce que tu voulais. Toujours tester avant de valider.</p>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 2 ══ -->
+    <section id="s2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Prérequis — Installer l'environnement</h2>
+      </div>
+
+      <p>Deux environnements sont supportés par l'équipe. Choisir celui qui correspond à ton poste — les deux sont équivalents pour le Vibe Coding et lisent <code>CLAUDE.md</code> automatiquement.</p>
+
+      <div class="table-wrap" style="margin-bottom:1.5rem">
+        <table>
+          <thead><tr><th>Environnement</th><th>Idéal pour</th><th>Niveau de setup</th></tr></thead>
+          <tbody>
+            <tr><td><strong>VSCode + extension Claude Code</strong></td><td>Développeurs qui utilisent déjà VSCode au quotidien</td><td><span class="badge badge-green">Simple</span></td></tr>
+            <tr><td><strong>Claude Desktop (app)</strong></td><td>Ceux qui préfèrent une app dédiée sans IDE</td><td><span class="badge badge-green">Simple</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Option A -->
+      <h3>Option A — VSCode + Extension Claude Code</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Installer VSCode</h4>
+            <p>Télécharger et installer <strong>Visual Studio Code</strong> depuis <em>code.visualstudio.com</em> si ce n'est pas déjà fait.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Installer l'extension Claude Code</h4>
+            <p>Dans VSCode, ouvrir le panneau Extensions (<code>Ctrl+Shift+X</code>), rechercher <strong>Claude Code</strong> (éditeur : Anthropic), cliquer <em>Installer</em>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Se connecter à son compte Anthropic</h4>
+            <p>Au premier lancement de l'extension, une invite apparaît pour se connecter. Utiliser le compte Anthropic associé à l'abonnement Pro de l'équipe. L'authentification s'effectue via le navigateur.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Ouvrir le projet et démarrer</h4>
+            <p>Ouvrir le dossier du projet dans VSCode (<code>Fichier → Ouvrir le dossier</code>). Claude Code est accessible via le panneau latéral ou le terminal intégré. <code>CLAUDE.md</code> est lu automatiquement à la racine du workspace.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B -->
+      <h3>Option B — Claude Desktop (application native)</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Installer Claude Desktop</h4>
+            <p>Télécharger et installer l'application <strong>Claude Desktop</strong> depuis le site Anthropic. Disponible pour Windows et Mac.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Se connecter à son compte Anthropic</h4>
+            <p>Au premier lancement, se connecter avec le compte Anthropic Pro de l'équipe.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Ouvrir le projet</h4>
+            <p>Dans Claude Desktop, ouvrir le dossier du projet. <code>CLAUDE.md</code> est lu automatiquement depuis la racine — le contexte projet est disponible dès le premier message.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Les deux environnements sont équivalents</div>
+        <p>Que tu utilises l'extension VSCode ou Claude Desktop, le comportement est identique : <code>CLAUDE.md</code> et <code>SESSION.md</code> sont chargés automatiquement, les commandes comme <code>/clear</code>, <code>/compact</code> et <code>/review</code> fonctionnent de la même façon.</p>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 3 ══ -->
+    <section id="s3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Importer le StarterKit sur un nouveau projet</h2>
+      </div>
+
+      <p>Le StarterKit contient les fichiers de base à copier dans tout nouveau projet. Il est mis à disposition par l'équipe — demander l'accès à ton référent technique si tu ne l'as pas encore.</p>
+
+      <h3>Structure du StarterKit</h3>
+      <div class="filetree">
+        <div><span class="dir">StarterKit/</span></div>
+        <div>├── <span class="file">CLAUDE.md</span>         <span class="note">← instructions permanentes, chargées auto par Claude Code</span></div>
+        <div>├── <span class="file">SESSION.md</span>        <span class="note">← état courant du projet, inclus dans CLAUDE.md via @SESSION.md</span></div>
+        <div>├── <span class="file">TODO.md</span>           <span class="note">← backlog des fonctionnalités [ ] [~] [x]</span></div>
+        <div>└── <span class="dir">.claude/</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="file">settings.json</span>  <span class="note">← permissions bash + hook rappel fin de session</span></div>
+      </div>
+
+      <h3>Importer dans un nouveau projet</h3>
+<pre><span class="comment"># 1. Créer le dossier du projet</span>
+<span class="cmd">mkdir C:\IA-Generated\MonNouveauProjet</span>
+
+<span class="comment"># 2. Copier le StarterKit</span>
+<span class="cmd">xcopy "C:\IA-Generated\StarterKit\*" "C:\IA-Generated\MonNouveauProjet\" /E /I /H</span></pre>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Commit immédiat recommandé</div>
+        <p>Une fois le StarterKit importé, faire un premier commit <code>git init && git add . && git commit -m "chore: initialisation projet + StarterKit"</code> avant de commencer quoi que ce soit.</p>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 4 ══ -->
+    <section id="s4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Initialiser un nouveau projet — Session guidée</h2>
+      </div>
+
+      <p>Bonne nouvelle : <strong>tu n'as rien à remplir manuellement dans CLAUDE.md</strong>. La première session est entièrement guidée par Claude. Il te pose des questions, et met à jour <code>CLAUDE.md</code>, <code>SESSION.md</code> et <code>TODO.md</code> au fur et à mesure de ta réponse.</p>
+
+      <h3>Le prompt de démarrage</h3>
+      <p>Une fois le StarterKit copié dans ton dossier projet, ouvrir le projet dans VSCode ou Claude Desktop, puis envoyer ce message unique :</p>
+
+      <div class="card" style="border-left: 4px solid var(--blue-500); background: var(--blue-50);">
+        <p style="font-family: var(--font-mono); font-size: .95rem; color: var(--slate-800); margin:0;">
+          Je veux initialiser un nouveau projet. Guide-moi pour renseigner tous les éléments nécessaires.
+        </p>
+      </div>
+
+      <p>Claude prend alors la main et t'interroge sur chacun des points nécessaires. Il remplit <code>CLAUDE.md</code> et <code>SESSION.md</code> en temps réel à chaque réponse.</p>
+
+      <h3>Ce que Claude va te demander</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Nom et contexte du projet</h4>
+            <p>Nom du projet, objectif métier en 2-3 phrases, utilisateurs cibles, statut (greenfield, migration, refonte…).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Stack et environnement technique</h4>
+            <p>Stack déjà choisie ou contraintes à respecter (langage imposé, DB existante, cloud cible…). Si aucune contrainte, Claude proposera une stack lors de la phase de découverte.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Environnement de développement</h4>
+            <p>Commandes pour démarrer le projet (serveurs, DB, docker…). Compte de test par défaut si applicable. URL locale.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Conventions de l'équipe</h4>
+            <p>Langue du code, conventions de nommage, règles de commit, fichiers à ne pas modifier, contraintes spécifiques au projet.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Dernière question — Le fonctionnel attendu</h4>
+            <p>Une fois CLAUDE.md et SESSION.md remplis, Claude pose la question qui déclenche la phase de découverte :</p>
+            <div class="callout success" style="margin-top:.75rem">
+              <div class="callout-title">Message de Claude</div>
+              <p><em>"Le projet est initialisé. Décrivez-moi maintenant le fonctionnel attendu de votre application : ce que les utilisateurs doivent pouvoir faire, les règles métier importantes, et toute contrainte que vous avez en tête."</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Si certains points ne sont pas encore connus</div>
+        <p>Pas de problème : répondre <em>"pas encore défini"</em> ou <em>"à déterminer"</em>. Claude laissera la section vide et la complétera lors de la phase de découverte. Ne pas bloquer l'initialisation sur des informations manquantes.</p>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 5 ══ -->
+    <section id="s5">
+      <div class="section-header">
+        <div class="section-num special">5</div>
+        <h2>Phase de découverte — Avant de coder</h2>
+      </div>
+
+      <p>Cette phase est déclenchée par ta réponse à la dernière question de Claude lors de l'initialisation (section 4). <strong>Claude ne code rien avant la fin de cette phase.</strong> Elle garantit que TODO.md sera un plan d'implémentation cohérent, pas une liste de souhaits vague.</p>
+
+      <h3>Comment ça marche — le principe clé</h3>
+
+      <p>C'est <strong>toi qui décris le fonctionnel</strong> en un seul message libre et complet. Claude analyse ta description, identifie les zones d'ombre, et te pose des questions ciblées uniquement sur ce qui n'est pas clair. Cette approche est plus efficace que de répondre à 20 questions une par une.</p>
+
+      <h3>Le message à envoyer</h3>
+
+      <div class="card" style="border-left: 4px solid var(--blue-500); background: var(--blue-50);">
+        <p style="font-family: var(--font-mono); font-size: .9rem; color: var(--slate-800); margin:0; line-height: 1.7;">
+          Voici le fonctionnel attendu :<br><br>
+          [Ta description libre et complète :<br>
+          — ce que les utilisateurs doivent pouvoir faire<br>
+          — les règles métier importantes<br>
+          — les workflows (qui fait quoi, dans quel ordre)<br>
+          — les contraintes connues<br>
+          — ce qui est hors scope pour la v1]
+        </p>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Conseil — Écrire librement, sans se soucier de la forme</div>
+        <p>Pas besoin de structurer ton texte. Écris comme tu l'expliquerais à un collègue. Claude fait le travail de structuration. Plus ta description est riche, moins il aura de questions.</p>
+      </div>
+
+      <h3>Ce que Claude fait ensuite</h3>
+
+      <div class="phase-flow">
+        <div class="phase-step active">
+          <div class="phase-icon">🔍</div>
+          <div class="phase-body">
+            <strong>Analyse et questions ciblées</strong>
+            <p>Claude lit ta description et identifie les thématiques ambiguës ou manquantes : rôles et droits, règles de gestion non précisées, intégrations externes, contraintes non-fonctionnelles, périmètre v1 flou. Il te pose des questions groupées, pas une à la fois.</p>
+          </div>
+        </div>
+        <div class="phase-step active">
+          <div class="phase-icon">🔄</div>
+          <div class="phase-body">
+            <strong>Itération jusqu'à clarté complète</strong>
+            <p>Tu réponds aux questions. Si de nouvelles zones d'ombre apparaissent, Claude pose une nouvelle série de questions. Pas de passage à l'étape suivante tant qu'il reste des ambiguïtés.</p>
+          </div>
+        </div>
+        <div class="phase-step active">
+          <div class="phase-icon">📋</div>
+          <div class="phase-body">
+            <strong>Construction de TODO.md</strong>
+            <p>Claude écrit TODO.md comme plan de conception et d'implémentation, organisé par domaine fonctionnel métier. Chaque item est une fonctionnalité atomique et testable. Il te soumet le fichier pour validation avant de continuer.</p>
+          </div>
+        </div>
+        <div class="phase-step active">
+          <div class="phase-icon">🏗</div>
+          <div class="phase-body">
+            <strong>Proposition d'architecture</strong>
+            <p>Claude propose une architecture adaptée : stack recommandée avec justification, structure des modules, entités de données, points d'intégration, stratégie de déploiement. Les alternatives écartées sont expliquées. Tu peux corriger ou ajuster.</p>
+          </div>
+        </div>
+        <div class="phase-step go">
+          <div class="phase-icon">🚀</div>
+          <div class="phase-body">
+            <strong>Le Go</strong>
+            <p>Tu valides TODO.md et l'architecture — ou tu les corriges. Quand tu es satisfait, tu écris <strong>"Go"</strong> ou <strong>"Lance-toi"</strong>. Claude commence l'implémentation uniquement à ce signal.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Exemple concret</h3>
+
+      <div class="card">
+        <h4 style="color:var(--slate-500); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.75rem;">Message envoyé par le développeur</h4>
+        <p style="font-style:italic; color:var(--slate-700); margin:0;">"Voici le fonctionnel attendu : une application de gestion des congés pour une entreprise de 200 personnes. Les employés peuvent soumettre des demandes de congé en précisant les dates et le type (congé payé, RTT, sans solde). Les managers voient les demandes de leur équipe et les approuvent ou les refusent avec un commentaire. Chaque employé a un solde de jours par type qui se décrémente à l'approbation. Les RH ont une vue globale et peuvent modifier les soldes. Il faut un calendrier de l'équipe pour voir qui est absent. Les notifications par email sont importantes. Hors scope v1 : intégration SIRH, app mobile."</p>
+      </div>
+      <div class="card" style="margin-top:.5rem">
+        <h4 style="color:var(--slate-500); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.75rem;">Questions ciblées de Claude</h4>
+        <p style="color:var(--slate-700); margin:0;">"Votre description est claire sur l'essentiel. Il me reste quelques points à clarifier avant de construire le plan : <strong>1.</strong> Un manager peut-il approuver sa propre demande, ou doit-elle remonter à son propre manager ? <strong>2.</strong> Les soldes sont-ils initialisés en début d'année ou en continu ? <strong>3.</strong> Faut-il gérer les jours fériés automatiquement dans le calcul des durées ? <strong>4.</strong> L'authentification : compte interne ou connexion SSO entreprise ?"</p>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠ Ne pas sauter cette phase</div>
+        <p>Commencer à coder sans cette phase mène à des refactorisations coûteuses. 30 minutes de découverte évitent 3 sessions de correction.</p>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 6 ══ -->
+    <section id="s6">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Démarrer une session de développement</h2>
+      </div>
+
+      <p>À partir de la session 2 (après la phase de découverte), le démarrage se fait en 2 gestes :</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Environnement</th><th>Démarrage</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>VSCode + extension Claude Code</strong></td>
+              <td>Ouvrir le dossier projet dans VSCode → cliquer sur le panneau Claude Code dans la barre latérale (ou utiliser le raccourci). <code>CLAUDE.md</code> est chargé automatiquement.</td>
+            </tr>
+            <tr>
+              <td><strong>Claude Desktop</strong></td>
+              <td>Ouvrir l'application → ouvrir le projet → démarrer une nouvelle conversation. <code>CLAUDE.md</code> est chargé automatiquement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Puis écrire ton message directement. Claude a déjà tout le contexte via <code>CLAUDE.md</code> + <code>SESSION.md</code>. <strong>Pas besoin de tout réexpliquer.</strong></p>
+
+      <h3>Exemples de messages d'ouverture</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>❌ À éviter</th><th>✅ Recommandé</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="cmp-bad">"Bonjour, je travaille sur un projet qui s'appelle…"</td>
+              <td class="cmp-good">"Implémente la fonctionnalité de réinitialisation de mot de passe"</td>
+            </tr>
+            <tr>
+              <td class="cmp-bad">"Tu te souviens de ce qu'on a fait la dernière fois ?"</td>
+              <td class="cmp-good">"Continue avec le système de notifications — voir TODO.md"</td>
+            </tr>
+            <tr>
+              <td class="cmp-bad">[coller 200 lignes de code] "C'est quoi ce code ?"</td>
+              <td class="cmp-good">"Explique-moi la fonction <code>findAll()</code> dans <code>users.service.ts</code>"</td>
+            </tr>
+            <tr>
+              <td class="cmp-bad">"Répare les bugs"</td>
+              <td class="cmp-good">"La page de liste ne filtre pas correctement quand on combine vendeur + statut — corrige ça"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 7 ══ -->
+    <section id="s7">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Bonnes pratiques pendant la session</h2>
+      </div>
+
+      <h3>Une fonctionnalité par session</h3>
+      <p>Ne pas demander "implémente tout le module RH". Découper :</p>
+      <ul>
+        <li><strong>Session 5 :</strong> Formulaire de demande de congé (endpoint POST + frontend)</li>
+        <li><strong>Session 6 :</strong> Interface d'approbation manager</li>
+        <li><strong>Session 7 :</strong> Notifications email sur changement de statut</li>
+      </ul>
+      <p>Les sessions courtes et ciblées donnent de meilleurs résultats et consomment moins de tokens.</p>
+
+      <h3>Être précis dans les demandes</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Demande vague ❌</th><th>Demande précise ✅</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="cmp-bad">"Améliore le backend"</td>
+              <td class="cmp-good">"Ajoute un endpoint <code>GET /users/:id/permissions</code> qui retourne les permissions de l'utilisateur"</td>
+            </tr>
+            <tr>
+              <td class="cmp-bad">"C'est lent, optimise"</td>
+              <td class="cmp-good">"La requête <code>findAll()</code> dans <code>components.service.ts</code> charge tout — ajoute la pagination <code>page</code> + <code>limit</code>"</td>
+            </tr>
+            <tr>
+              <td class="cmp-bad">"Fais quelque chose pour la sécurité"</td>
+              <td class="cmp-good">"Les endpoints <code>/admin/*</code> ne vérifient pas le rôle ADMIN — ajoute le guard"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Tester avant de valider</h3>
+      <p>Avant de dire "c'est bon, continue", tester rapidement le rendu réel :</p>
+      <ul>
+        <li><strong>API :</strong> Tester l'endpoint avec curl ou Postman</li>
+        <li><strong>Frontend :</strong> Ouvrir le navigateur et naviguer sur la page modifiée</li>
+        <li><strong>Tests :</strong> Lancer <code>npm run test</code> si des tests existent</li>
+      </ul>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Si quelque chose ne va pas</div>
+        <p>Le signaler immédiatement dans la même session : <em>"la page affiche une erreur 500 quand je clique sur Sauvegarder — voici la console"</em>. Claude corrige dans le même contexte, c'est beaucoup plus efficace que de rouvrir en session suivante.</p>
+      </div>
+
+      <h3>Garder le cap sur l'architecture</h3>
+      <p>Claude suit tes instructions. Si tu lui demandes un raccourci, il le fera même si c'est une mauvaise pratique. Les conventions définies dans <code>CLAUDE.md</code> sont respectées automatiquement — c'est là qu'il faut les documenter.</p>
+    </section>
+
+    <!-- ══ SECTION 8 ══ -->
+    <section id="s8">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>Clore une session correctement</h2>
+      </div>
+
+      <div class="callout danger">
+        <div class="callout-title">🔴 Étape critique</div>
+        <p>Une session mal clôturée = contexte perdu = perte de temps en session suivante. C'est l'étape la plus importante du workflow.</p>
+      </div>
+
+      <h3>Le message de clôture</h3>
+      <p>Quand le travail prévu est terminé, écrire simplement :</p>
+<pre><span class="str">"Tu peux clore la session."</span></pre>
+
+      <p>C'est tout. Claude sait exactement ce que cela implique et exécute automatiquement :</p>
+      <ul>
+        <li>Mettre à jour <code>SESSION.md</code> avec le résumé de la session et incrémenter le numéro</li>
+        <li>Cocher <code>[x]</code> les TODO complétés dans <code>TODO.md</code></li>
+        <li>Ajouter les nouveaux points d'attention techniques découverts</li>
+        <li>Mettre à jour l'historique des migrations DB si applicable</li>
+      </ul>
+
+      <h3>Checklist de clôture</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Vérifier SESSION.md</h4>
+            <p>Le résumé reflète bien ce qui a été fait ? Les TODO sont bien cochés ? Les gotchas importants sont notés ?</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Committer les fichiers de suivi</h4>
+<pre><span class="cmd">git add CLAUDE.md SESSION.md TODO.md</span>
+<span class="cmd">git commit -m "chore: session N — [thème bref]"</span></pre>
+            <p>Ces fichiers sont aussi importants que le code. Ils doivent être versionnés.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Committer le code</h4>
+<pre><span class="cmd">git diff --staged</span>   <span class="comment"># Toujours lire ce qui va être commité</span>
+<span class="cmd">git add [fichiers modifiés]</span>
+<span class="cmd">git commit -m "feat: [description]"</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 9 ══ -->
+    <section id="s9">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <h2>Gérer les tokens intelligemment</h2>
+      </div>
+
+      <p>L'abonnement <strong>Claude Pro</strong> offre un volume généreux mais pas illimité. Chaque échange consomme des tokens : ce que tu envoies (contexte + question) ET ce que Claude répond. Les opérations les plus coûteuses : lire de nombreux fichiers, générer de longs blocs de code, conversations très longues.</p>
+
+      <h3>Les commandes de gestion de contexte</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Commande</th><th>Quand l'utiliser</th></tr></thead>
+          <tbody>
+            <tr><td><code>/compact</code></td><td>Session longue, tu changes de sujet mais veux garder un fil. Compresse l'historique en résumé.</td></tr>
+            <tr><td><code>/clear</code></td><td>Tu veux repartir proprement sur un nouveau sujet. <code>CLAUDE.md</code> + <code>SESSION.md</code> sont rechargés automatiquement — aucun contexte projet perdu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8 habitudes pour préserver son quota</h3>
+      <div class="token-grid">
+        <div class="token-tip">
+          <div class="icon">🎯</div>
+          <div>
+            <h4>1. Être précis dès le premier message</h4>
+            <p>Un message précis évite les allers-retours. Chaque correction consomme des tokens supplémentaires.</p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">📁</div>
+          <div>
+            <h4>2. Donner le chemin, pas le contenu</h4>
+            <p><em>"Corrige <code>findAll()</code> dans <code>users.service.ts</code>"</em> plutôt que coller 200 lignes de code dans le chat.</p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">✂️</div>
+          <div>
+            <h4>3. /clear entre sujets différents</h4>
+            <p>Repartir proprement préserve la qualité des réponses et évite de payer pour un contexte obsolète.</p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">🧩</div>
+          <div>
+            <h4>4. Une feature par session</h4>
+            <p>Sessions courtes et ciblées = moins de contexte à charger, meilleure qualité de code.</p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">🚫</div>
+          <div>
+            <h4>5. Ne pas demander d'explications inutiles</h4>
+            <p>Pas besoin que Claude explique ce qu'il vient de coder — lire le code directement est plus efficace.</p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">🔬</div>
+          <div>
+            <h4>6. Questions ciblées, pas exploratoires</h4>
+            <p><em>"Les endpoints /admin sont-ils sécurisés ?"</em> plutôt que <em>"Qu'est-ce que je pourrais améliorer ?"</em></p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">📝</div>
+          <div>
+            <h4>7. SESSION.md bien tenu = contexte gratuit</h4>
+            <p>Un SESSION.md à jour évite à Claude de re-explorer tout le codebase pour comprendre l'état du projet.</p>
+          </div>
+        </div>
+        <div class="token-tip">
+          <div class="icon">⚡</div>
+          <div>
+            <h4>8. /review pour les code reviews</h4>
+            <p>La commande <code>/review</code> génère une review structurée en un seul appel, sans allers-retours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 10 ══ -->
+    <section id="s10">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Commandes utiles Claude Code</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Commande</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td><code>claude</code></td><td>Lancer Claude Code dans le répertoire courant (charge CLAUDE.md)</td></tr>
+            <tr><td><code>/clear</code></td><td>Vider l'historique de conversation (recharge CLAUDE.md + SESSION.md)</td></tr>
+            <tr><td><code>/compact</code></td><td>Compresser l'historique sans perdre le contexte courant</td></tr>
+            <tr><td><code>/review</code></td><td>Code review structurée des changements vs main</td></tr>
+            <tr><td><code>/security-review</code></td><td>Audit de sécurité des changements (injections, secrets exposés…)</td></tr>
+            <tr><td><code>/help</code></td><td>Afficher l'aide Claude Code</td></tr>
+            <tr><td><code>Ctrl+C</code></td><td>Interrompre Claude en cours d'exécution</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Inclure des fichiers dans le contexte</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Syntaxe</th><th>Effet</th></tr></thead>
+          <tbody>
+            <tr><td><code>@fichier.ts</code></td><td>Inclure un fichier spécifique dans le contexte</td></tr>
+            <tr><td><code>@dossier/</code></td><td>Inclure tout un dossier</td></tr>
+            <tr><td><code>@SESSION.md</code></td><td>Syntaxe utilisée dans CLAUDE.md pour inclure SESSION.md automatiquement</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 11 ══ -->
+    <section id="s11">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <h2>Erreurs fréquentes à éviter</h2>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Ne pas mettre à jour SESSION.md en fin de session</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> Au démarrage suivant, Claude demande "pouvez-vous me rappeler où vous en êtes ?", relit tous les fichiers, perd du temps.</p>
+          <p class="error-fix">✓ Solution : Toujours terminer avec <em>"Tu peux clore la session."</em> — Claude gère le reste automatiquement.</p>
+        </div>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Demander trop de choses à la fois</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> Claude commence 3 features en même temps, certaines sont incomplètes, le code est difficile à valider.</p>
+          <p class="error-fix">✓ Solution : Une demande = une feature. Valider, puis passer à la suivante.</p>
+        </div>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Valider sans tester</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> "Parfait merci !" → session suivante → "en fait ça ne marche pas, reprends tout".</p>
+          <p class="error-fix">✓ Solution : Tester immédiatement dans le navigateur ou via curl. Signaler le bug dans la même session.</p>
+        </div>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Ignorer les erreurs de compilation</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> Les erreurs TypeScript s'accumulent, le projet ne compile plus en session 8.</p>
+          <p class="error-fix">✓ Solution : Toujours résoudre les erreurs de compilation avant de passer à la feature suivante. Coller l'erreur à Claude.</p>
+        </div>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Committer sans lire les changements</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> <code>git add .</code> sans lire → du code de debug, des modifications inattendues ou des secrets passent en commit.</p>
+          <p class="error-fix">✓ Solution : Toujours <code>git diff --staged</code> avant de committer. Claude peut faire des modifications collatérales — c'est normal, mais contrôlé.</p>
+        </div>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Sauter la phase de découverte sur un nouveau projet</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> L'architecture est mal adaptée au besoin réel, des refactorisations majeures sont nécessaires en session 5.</p>
+          <p class="error-fix">✓ Solution : Toujours passer par la phase de découverte (Section 5). 30 minutes de questions évitent 3 sessions de correction.</p>
+        </div>
+      </div>
+
+      <div class="error-block">
+        <div class="error-header"><span class="error-icon">🔴</span><strong>Ne pas versionner CLAUDE.md / SESSION.md</strong></div>
+        <div class="error-body">
+          <p><strong>Symptôme :</strong> Un autre développeur reprend le projet et n'a aucun contexte. Ou le contexte est perdu après un nouveau PC.</p>
+          <p class="error-fix">✓ Solution : <code>CLAUDE.md</code>, <code>SESSION.md</code> et <code>TODO.md</code> font partie du projet. Ils se versionnent, ils se reviewent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ QUICK REF ══ -->
+    <section id="refcard">
+      <div class="section-header">
+        <div class="section-num" style="background: #7c3aed;">★</div>
+        <h2>Carte de référence rapide</h2>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>🆕 Nouveau projet</h4>
+          <div class="ref-item"><span class="ref-key">Copier le StarterKit</span><span class="ref-desc">dans le dossier projet</span></div>
+          <div class="ref-item"><span class="ref-key">Ouvrir dans VSCode/Desktop</span><span class="ref-desc">CLAUDE.md chargé auto</span></div>
+          <div class="ref-item"><span class="ref-key">"Je veux initialiser..."</span><span class="ref-desc">Claude guide l'init</span></div>
+          <div class="ref-item"><span class="ref-key">"Voici le fonctionnel..."</span><span class="ref-desc">déclenche la découverte</span></div>
+          <div class="ref-item"><span class="ref-key">Valider TODO + archi</span><span class="ref-desc">puis dire "Go"</span></div>
+        </div>
+
+        <div class="ref-card">
+          <h4>▶ Démarrer une session</h4>
+          <div class="ref-item"><span class="ref-key">Ouvrir projet VSCode</span><span class="ref-desc">→ panneau Claude Code</span></div>
+          <div class="ref-item"><span class="ref-key">Ouvrir projet Desktop</span><span class="ref-desc">→ nouvelle conversation</span></div>
+          <div class="ref-item"><span class="ref-key">"Implémente [feature]"</span><span class="ref-desc">CLAUDE.md déjà chargé</span></div>
+        </div>
+
+        <div class="ref-card">
+          <h4>⚙ Pendant la session</h4>
+          <div class="ref-item"><span class="ref-key">/compact</span><span class="ref-desc">compresser si session longue</span></div>
+          <div class="ref-item"><span class="ref-key">/clear</span><span class="ref-desc">nouveau sujet propre</span></div>
+          <div class="ref-item"><span class="ref-key">/review</span><span class="ref-desc">code review vs main</span></div>
+          <div class="ref-item"><span class="ref-key">Ctrl+C</span><span class="ref-desc">interrompre Claude</span></div>
+        </div>
+
+        <div class="ref-card">
+          <h4>✅ Clore la session</h4>
+          <div class="ref-item"><span class="ref-key">"Tu peux clore la session."</span><span class="ref-desc">Claude fait le reste</span></div>
+          <div class="ref-item"><span class="ref-key">Vérifier SESSION.md</span><span class="ref-desc">résumé + TODO + gotchas</span></div>
+          <div class="ref-item"><span class="ref-key">git add CLAUDE SESSION TODO</span><span class="ref-desc">committer le contexte</span></div>
+          <div class="ref-item"><span class="ref-key">git add [code] && commit</span><span class="ref-desc">après git diff --staged</span></div>
+        </div>
+
+        <div class="ref-card">
+          <h4>💰 Économiser des tokens</h4>
+          <div class="ref-item"><span class="ref-key">Une feature / session</span><span class="ref-desc">sessions courtes et ciblées</span></div>
+          <div class="ref-item"><span class="ref-key">Chemin fichier &gt; contenu</span><span class="ref-desc">ne pas coller du code</span></div>
+          <div class="ref-item"><span class="ref-key">/clear entre sujets</span><span class="ref-desc">contexte propre</span></div>
+          <div class="ref-item"><span class="ref-key">Questions ciblées</span><span class="ref-desc">pas exploratoires</span></div>
+          <div class="ref-item"><span class="ref-key">SESSION.md à jour</span><span class="ref-desc">évite re-exploration</span></div>
+        </div>
+
+        <div class="ref-card">
+          <h4>🚨 Règles d'or</h4>
+          <div class="ref-item"><span class="ref-key" style="color:#fca5a5">Toujours tester</span><span class="ref-desc">avant de valider</span></div>
+          <div class="ref-item"><span class="ref-key" style="color:#fca5a5">git diff avant commit</span><span class="ref-desc">lire ce qu'on commite</span></div>
+          <div class="ref-item"><span class="ref-key" style="color:#fca5a5">SESSION.md versionnée</span><span class="ref-desc">avec le code</span></div>
+          <div class="ref-item"><span class="ref-key" style="color:#fca5a5">Découverte d'abord</span><span class="ref-desc">jamais coder sans plan</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="./ideal-logo.png" alt="IDEAL">
+    <span>IDEAL</span>
+  </div>
+  <p>Guide Vibe Coding — Claude Code &nbsp;·&nbsp; Version 1.1 — Avril 2026 &nbsp;·&nbsp; <strong>Équipe IDEAL</strong></p>
+  <p style="margin-top:.5rem; font-size:.78rem;">Toute suggestion d'amélioration est bienvenue — mettre à jour ce fichier et incrémenter la version.</p>
+</footer>
+
+<script>
+  // Active nav item on scroll
+  const sections = document.querySelectorAll('section[id], div[id="intro"]');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

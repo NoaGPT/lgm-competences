@@ -1,0 +1,478 @@
+/* Fiche employé */
+.fiche-employe {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.fiche-employe__contenu {
+  padding: 2.5rem;
+  max-width: 640px;
+}
+
+/* Fil d'ariane */
+.fiche-employe__fil {
+  font-size: 0.85rem;
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: 2rem;
+}
+
+.fiche-employe__fil-lien {
+  color: var(--couleur-principale);
+  cursor: pointer;
+}
+
+.fiche-employe__fil-lien:hover {
+  text-decoration: underline;
+}
+
+/* En-tête */
+.fiche-employe__entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  gap: 1rem;
+}
+
+.fiche-employe__nom {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+/* Badge département */
+.fiche-employe__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fiche-employe__badge--rh        { background: #f3e8ff; color: #7c3aed; }
+.fiche-employe__badge--technique  { background: #dbeafe; color: #1d4ed8; }
+.fiche-employe__badge--marketing  { background: #dcfce7; color: #166534; }
+.fiche-employe__badge--finance    { background: #fef3c7; color: #92400e; }
+.fiche-employe__badge--direction  { background: #fee2e2; color: #b91c1c; }
+
+/* Bouton Modifier */
+.fiche-employe__btn-modifier {
+  background: var(--couleur-btn-modifier);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.fiche-employe__btn-modifier:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Bloc d'informations */
+.fiche-employe__infos {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord-grand);
+  overflow: hidden;
+}
+
+.fiche-employe__ligne {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--couleur-bord);
+}
+
+.fiche-employe__ligne:last-child {
+  border-bottom: none;
+}
+
+.fiche-employe__label {
+  width: 180px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-employe__valeur {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Section compétences */
+.fiche-employe__section-titre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--couleur-bord);
+}
+
+.fiche-employe__vide-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.fiche-employe__vide {
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.fiche-employe__competences {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fiche-employe__competence-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.2rem;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+}
+
+.fiche-employe__competence-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.fiche-employe__competence-nom {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.fiche-employe__competence-cat {
+  font-size: 0.78rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Message de succès attribution */
+.fiche-employe__succes {
+  background: #f0fdf4;
+  border: 1px solid var(--couleur-succes);
+  color: var(--couleur-succes);
+  border-radius: var(--rayon-bord);
+  padding: 0.8rem 1.1rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* Étoiles + badge de niveau */
+.fiche-employe__niveau {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fiche-employe__etoiles {
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.fiche-employe__niveau-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.fiche-employe__niveau-badge--rouge      { background: #fee2e2; color: #b91c1c; }
+.fiche-employe__niveau-badge--orange     { background: #ffedd5; color: #c2410c; }
+.fiche-employe__niveau-badge--vert       { background: #dcfce7; color: #15803d; }
+.fiche-employe__niveau-badge--vert-fonce { background: #d1fae5; color: #065f46; }
+
+/* Boutons d'action sur chaque compétence */
+.fiche-employe__competence-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fiche-employe__btn-icone {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.fiche-employe__btn-icone:hover {
+  opacity: 1;
+  background: var(--couleur-fond-input);
+}
+
+/* Édition inline du niveau */
+.fiche-employe__edit-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fiche-employe__select--petit {
+  padding: 0.4rem 0.7rem !important;
+  font-size: 0.85rem !important;
+  width: auto !important;
+}
+
+.fiche-employe__btn-enregistrer {
+  padding: 0.4rem 0.8rem;
+  background: #f0b818;
+  color: #0d0d0d;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.fiche-employe__btn-enregistrer:hover { background: #ca8a04; }
+
+.fiche-employe__btn-annuler-petit {
+  padding: 0.4rem 0.7rem;
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.fiche-employe__btn-annuler-petit:hover { background: #cbd5e1; }
+
+/* Modale de confirmation */
+.fiche-employe__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.fiche-employe__modale {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord-grand);
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--ombre);
+}
+
+.fiche-employe__modale-titre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.fiche-employe__modale-texte {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.fiche-employe__modale-texte strong { color: var(--couleur-texte); }
+
+.fiche-employe__modale-boutons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.fiche-employe__btn-supprimer-confirmer {
+  background: var(--couleur-erreur);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fiche-employe__btn-supprimer-confirmer:hover { background: #b91c1c; }
+
+/* Formulaire d'attribution de compétence */
+.fiche-employe__form-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+}
+
+.fiche-employe__select {
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  padding: 0.7rem 1rem;
+  color: var(--couleur-texte);
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.fiche-employe__select:focus { border-color: var(--couleur-principale); }
+
+.fiche-employe__form-boutons {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.fiche-employe__btn-annuler {
+  flex: 1;
+  padding: 0.6rem;
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fiche-employe__btn-annuler:hover { background: #cbd5e1; }
+
+.fiche-employe__btn-attribuer {
+  flex: 2;
+  padding: 0.6rem;
+  background: #f0b818;
+  color: #0d0d0d;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fiche-employe__btn-attribuer:hover:not(:disabled) { background: #ca8a04; }
+.fiche-employe__btn-attribuer:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Message d'erreur attribution */
+.fiche-employe__erreur-attribution {
+  font-size: 0.82rem;
+  color: var(--couleur-erreur);
+  line-height: 1.5;
+}
+
+/* Bouton ajouter compétence */
+.fiche-employe__btn-ajouter-competence {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  color: var(--couleur-principale);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px dashed var(--couleur-principale);
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  width: 100%;
+}
+
+.fiche-employe__btn-ajouter-competence:hover:not(:disabled) {
+  background: rgba(232, 201, 109, 0.07);
+}
+
+.fiche-employe__btn-ajouter-competence:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Tableau historique des attributions */
+.fiche-employe__historique-tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.fiche-employe__historique-tableau thead tr {
+  border-bottom: 2px solid var(--couleur-bord);
+}
+
+.fiche-employe__historique-tableau th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-employe__historique-tableau tbody tr {
+  border-bottom: 1px solid var(--couleur-bord);
+  transition: background 0.15s ease;
+}
+
+.fiche-employe__historique-tableau tbody tr:hover {
+  background: var(--couleur-fond-carte);
+}
+
+.fiche-employe__historique-tableau td {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.fiche-employe__historique-nom {
+  font-weight: 600;
+}
+
+.fiche-employe__historique-date {
+  font-size: 0.85rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Page introuvable */
+.fiche-employe__introuvable {
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: 1rem;
+}
+
+.fiche-employe__btn-retour {
+  background: transparent;
+  color: var(--couleur-principale);
+  border: none;
+  font-size: 0.92rem;
+  cursor: pointer;
+  padding: 0;
+}

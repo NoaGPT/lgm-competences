@@ -1,0 +1,147 @@
+/* Page création d'un employé */
+.nouveau-employe {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.nouveau-employe__contenu {
+  padding: 2.5rem;
+  max-width: 560px;
+}
+
+/* En-tête */
+.nouveau-employe__entete {
+  margin-bottom: 2rem;
+}
+
+.nouveau-employe__titre {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Message de succès */
+.nouveau-employe__succes {
+  background: #f0fdf4;
+  border: 1px solid var(--couleur-succes);
+  color: var(--couleur-succes);
+  border-radius: var(--rayon-bord);
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Formulaire */
+.nouveau-employe__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+/* Champ */
+.nouveau-employe__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nouveau-employe__label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Input */
+.nouveau-employe__input {
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  padding: 0.75rem 1rem;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.nouveau-employe__input:focus {
+  border-color: var(--couleur-principale);
+}
+
+.nouveau-employe__input::placeholder {
+  color: var(--couleur-texte-discret);
+}
+
+.nouveau-employe__input--erreur {
+  border-color: var(--couleur-erreur);
+}
+
+/* Select */
+.nouveau-employe__select {
+  background: var(--couleur-fond-input);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+  padding: 0.75rem 1rem;
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.nouveau-employe__select:focus {
+  border-color: var(--couleur-principale);
+}
+
+/* Message d'erreur */
+.nouveau-employe__erreur {
+  font-size: 0.82rem;
+  color: var(--couleur-erreur);
+}
+
+/* Boutons */
+.nouveau-employe__boutons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.nouveau-employe__btn-annuler {
+  flex: 1;
+  padding: 0.8rem;
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.nouveau-employe__btn-annuler:hover {
+  background: #cbd5e1;
+}
+
+.nouveau-employe__btn-creer {
+  flex: 1;
+  padding: 0.8rem;
+  background: #f0b818;
+  color: #0d0d0d;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.nouveau-employe__btn-creer:hover:not(:disabled) {
+  background: #ca8a04;
+}
+
+.nouveau-employe__btn-creer:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

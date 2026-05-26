@@ -1,0 +1,197 @@
+/* Fiche compétence */
+.fiche-competence {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.fiche-competence__contenu {
+  padding: 2.5rem;
+  max-width: 700px;
+}
+
+/* Fil d'ariane */
+.fiche-competence__fil {
+  font-size: 0.85rem;
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: 2rem;
+}
+
+.fiche-competence__fil-lien {
+  color: var(--couleur-principale);
+  cursor: pointer;
+}
+
+.fiche-competence__fil-lien:hover {
+  text-decoration: underline;
+}
+
+/* En-tête */
+.fiche-competence__entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.fiche-competence__nom {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+/* Badge catégorie */
+.fiche-competence__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fiche-competence__badge--bureautique    { background: #f3e8ff; color: #7c3aed; }
+.fiche-competence__badge--technique      { background: #dbeafe; color: #1d4ed8; }
+.fiche-competence__badge--communication  { background: #ccfbf1; color: #0f766e; }
+.fiche-competence__badge--management     { background: #dcfce7; color: #166534; }
+.fiche-competence__badge--langue         { background: #fef3c7; color: #92400e; }
+
+/* Bouton Modifier */
+.fiche-competence__btn-modifier {
+  background: var(--couleur-btn-modifier);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.fiche-competence__btn-modifier:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Description */
+.fiche-competence__description {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  padding: 1rem 1.2rem;
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord);
+}
+
+/* Titre de section */
+.fiche-competence__section-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--couleur-bord);
+}
+
+.fiche-competence__section-compte {
+  background: var(--couleur-fond-input);
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+}
+
+/* Message vide */
+.fiche-competence__vide {
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Tableau */
+.fiche-competence__tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.fiche-competence__tableau thead tr {
+  border-bottom: 2px solid var(--couleur-bord);
+}
+
+.fiche-competence__tableau th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-texte-secondaire);
+}
+
+.fiche-competence__tableau tbody tr {
+  border-bottom: 1px solid var(--couleur-bord);
+  transition: background 0.15s ease;
+}
+
+.fiche-competence__ligne-cliquable {
+  cursor: pointer;
+}
+
+.fiche-competence__ligne-cliquable:hover {
+  background: var(--couleur-fond-carte);
+}
+
+.fiche-competence__tableau td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+}
+
+.fiche-competence__employe-nom {
+  font-weight: 600;
+}
+
+/* Étoiles */
+.fiche-competence__etoiles {
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+/* Badges département */
+.fiche-competence__dept-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.fiche-competence__dept-badge--rh        { background: #f3e8ff; color: #7c3aed; }
+.fiche-competence__dept-badge--technique  { background: #dbeafe; color: #1d4ed8; }
+.fiche-competence__dept-badge--marketing  { background: #dcfce7; color: #166534; }
+.fiche-competence__dept-badge--finance    { background: #fef3c7; color: #92400e; }
+.fiche-competence__dept-badge--direction  { background: #fee2e2; color: #b91c1c; }
+
+/* Page introuvable */
+.fiche-competence__introuvable {
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: 1rem;
+}
+
+.fiche-competence__btn-retour {
+  background: transparent;
+  color: var(--couleur-principale);
+  border: none;
+  font-size: 0.92rem;
+  cursor: pointer;
+  padding: 0;
+}

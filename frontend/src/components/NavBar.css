@@ -1,0 +1,105 @@
+/* Barre de navigation */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 60px;
+  background: var(--couleur-fond-carte);
+  border-bottom: 1px solid var(--couleur-bord);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo */
+.navbar__logo-cadre {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.navbar__logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0d0d0d;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.navbar__logo-slash {
+  font-weight: 300;
+}
+
+/* Partie droite : liens + bouton */
+.navbar__droite {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Liste de liens */
+.navbar__liens {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Lien */
+.navbar__lien {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--couleur-texte-secondaire);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar__lien:hover {
+  background: var(--couleur-fond-input);
+  color: var(--couleur-texte);
+  text-decoration: none;
+}
+
+/* Lien actif */
+.navbar__lien--actif {
+  background: var(--couleur-fond-input);
+  color: var(--couleur-principale);
+  font-weight: 600;
+}
+
+/* Séparateur visuel */
+.navbar__droite::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 20px;
+  background: var(--couleur-bord);
+  margin: 0 0.5rem;
+}
+
+/* Bouton Se déconnecter */
+.navbar__btn-deconnexion {
+  background: transparent;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--couleur-bord);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar__btn-deconnexion:hover {
+  background: var(--couleur-fond-input);
+  color: var(--couleur-texte);
+  border-color: var(--couleur-texte-secondaire);
+}

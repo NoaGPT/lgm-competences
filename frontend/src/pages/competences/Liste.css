@@ -1,0 +1,258 @@
+/* Page liste des compétences */
+.liste-competences {
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+.liste-competences__contenu {
+  padding: 2.5rem;
+}
+
+/* En-tête */
+.liste-competences__entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.liste-competences__titre {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.liste-competences__sous-titre {
+  font-size: 0.9rem;
+  color: var(--couleur-texte-secondaire);
+  margin-top: 0.2rem;
+}
+
+/* Bouton Ajouter */
+.liste-competences__btn-ajouter {
+  background: var(--couleur-succes);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.3rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.liste-competences__btn-ajouter:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+/* Message de succès */
+.liste-competences__succes {
+  background: #f0fdf4;
+  border: 1px solid var(--couleur-succes);
+  color: var(--couleur-succes);
+  border-radius: var(--rayon-bord);
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Section par catégorie */
+.liste-competences__section {
+  margin-bottom: 2.5rem;
+}
+
+.liste-competences__categorie-entete {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.liste-competences__categorie-titre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+  letter-spacing: 0.01em;
+}
+
+.liste-competences__categorie-compte {
+  background: var(--couleur-fond-input);
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+}
+
+/* Tableau */
+.liste-competences__tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.liste-competences__tableau thead tr {
+  border-bottom: 2px solid var(--couleur-bord);
+}
+
+.liste-competences__tableau th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-texte-secondaire);
+}
+
+.liste-competences__tableau tbody tr {
+  border-bottom: 1px solid var(--couleur-bord);
+  transition: background 0.15s ease;
+}
+
+.liste-competences__tableau tbody tr:hover {
+  background: var(--couleur-fond-carte);
+}
+
+.liste-competences__tableau td {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+.liste-competences__nom {
+  font-weight: 600;
+}
+
+.liste-competences__nom--lien {
+  color: var(--couleur-principale);
+  cursor: pointer;
+}
+
+.liste-competences__employes-count {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--couleur-texte-secondaire);
+  margin-top: 0.15rem;
+}
+
+.liste-competences__nom--lien:hover {
+  text-decoration: underline;
+}
+
+.liste-competences__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Badges catégorie */
+.liste-competences__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.liste-competences__badge--bureautique    { background: #f3e8ff; color: #7c3aed; }
+.liste-competences__badge--technique      { background: #dbeafe; color: #1d4ed8; }
+.liste-competences__badge--communication  { background: #ccfbf1; color: #0f766e; }
+.liste-competences__badge--management     { background: #dcfce7; color: #166534; }
+.liste-competences__badge--langue         { background: #fef3c7; color: #92400e; }
+
+/* Bouton Supprimer */
+.liste-competences__btn-supprimer {
+  background: var(--couleur-erreur);
+  color: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(224, 82, 82, 0.25);
+}
+
+.liste-competences__btn-supprimer:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(224, 82, 82, 0.4);
+}
+
+/* Overlay */
+.liste-competences__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+/* Modale */
+.liste-competences__modale {
+  background: var(--couleur-fond-carte);
+  border: 1px solid var(--couleur-bord);
+  border-radius: var(--rayon-bord-grand);
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--ombre);
+}
+
+.liste-competences__modale-titre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.liste-competences__modale-texte {
+  font-size: 0.95rem;
+  color: var(--couleur-texte-secondaire);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.liste-competences__modale-texte strong {
+  color: var(--couleur-texte);
+}
+
+.liste-competences__modale-boutons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.liste-competences__btn-annuler {
+  background: var(--couleur-btn-annuler);
+  color: var(--couleur-texte);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.liste-competences__btn-annuler:hover { background: #cbd5e1; }
+
+.liste-competences__btn-supprimer-confirmer {
+  background: var(--couleur-erreur);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: var(--rayon-bord);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.liste-competences__btn-supprimer-confirmer:hover { background: #b91c1c; }
